@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>A Special Valentine's Invitation 💕</title>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --cream: #FFF5E4;
+            --warm-pink: #FFD0D0;
+            --rose: #FF9494;
+            --deep-rose: #D86B6B;
+            --chocolate: #6B4423;
+            --soft-shadow: rgba(107, 68, 35, 0.1);
+        }
+
+        body {
+            font-family: 'Crimson Text', serif;
+            background: linear-gradient(135deg, var(--cream) 0%, var(--warm-pink) 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* Floating hearts background */
+        .heart-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .floating-heart {
+            position: absolute;
+            font-size: 20px;
+            opacity: 0;
+            animation: float-up 8s ease-in infinite;
+        }
+
+        @keyframes float-up {
+            0% {
+                opacity: 0;
+                transform: translateY(100vh) rotate(0deg);
+            }
+            10% {
+                opacity: 0.6;
+            }
+            90% {
+                opacity: 0.6;
+            }
+            100% {
+                opacity: 0;
+                transform: translateY(-100px) rotate(360deg);
+            }
+        }
+
+        /* Soft glow overlay */
+        .glow-overlay {
+            position: fixed;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 600px;
+            height: 600px;
+            background: radial-gradient(circle, rgba(255, 208, 208, 0.4) 0%, transparent 70%);
+            pointer-events: none;
+            z-index: 1;
+            animation: pulse-glow 4s ease-in-out infinite;
+        }
+
+        @keyframes pulse-glow {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                opacity: 0.7;
+            }
+        }
+
+        .container {
+            position: relative;
+            z-index: 10;
+            text-align: center;
+            padding: 60px 40px;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(20px);
+            border-radius: 30px;
+            box-shadow: 0 30px 80px var(--soft-shadow);
+            max-width: 600px;
+            width: 90%;
+            border: 3px solid rgba(255, 148, 148, 0.3);
+            animation: fade-in 1s ease-out;
+        }
+
+        @keyframes fade-in {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .heart-icon {
+            font-size: 60px;
+            animation: heartbeat 1.5s ease-in-out infinite;
+            display: inline-block;
+            margin-bottom: 20px;
+        }
+
+        @keyframes heartbeat {
+            0%, 100% {
+                transform: scale(1);
+            }
+            10%, 30% {
+                transform: scale(1.1);
+            }
+            20%, 40% {
+                transform: scale(0.95);
+            }
+        }
+
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 48px;
+            color: var(--deep-rose);
+            margin-bottom: 20px;
+            font-weight: 700;
+            line-height: 1.3;
+            animation: fade-in 1s ease-out 0.3s both;
+        }
+
+        .subtitle {
+            font-size: 22px;
+            color: var(--chocolate);
+            margin-bottom: 40px;
+            font-style: italic;
+            line-height: 1.6;
+            animation: fade-in 1s ease-out 0.6s both;
+        }
+
+        .question {
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--deep-rose);
+            margin: 40px 0 50px;
+            font-weight: 600;
+            animation: fade-in 1s ease-out 0.9s both;
+        }
+
+        .buttons-container {
+            display: flex;
+            gap: 30px;
+            justify-content: center;
+            align-items: center;
+            margin-top: 40px;
+            position: relative;
+            height: 120px;
+            animation: fade-in 1s ease-out 1.2s both;
+        }
+
+        button {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            padding: 18px 50px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            box-shadow: 0 8px 20px var(--soft-shadow);
+            position: relative;
+        }
+
+        #yesBtn {
+            background: linear-gradient(135deg, var(--rose) 0%, var(--deep-rose) 100%);
+            color: white;
+            position: relative;
+        }
+
+        #yesBtn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 12px 30px rgba(216, 107, 107, 0.4);
+        }
+
+        #yesBtn:active {
+            transform: translateY(-1px);
+        }
+
+        #noBtn {
+            background: linear-gradient(135deg, #E8E8E8 0%, #C4C4C4 100%);
+            color: var(--chocolate);
+            position: absolute;
+            transition: all 0.1s ease;
+        }
+
+        #noBtn:hover {
+            transform: scale(1.05);
+        }
+
+        .sparkle {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: var(--rose);
+            border-radius: 50%;
+            pointer-events: none;
+            animation: sparkle-fade 1s ease-out forwards;
+        }
+
+        @keyframes sparkle-fade {
+            0% {
+                opacity: 1;
+                transform: translate(0, 0) scale(1);
+            }
+            100% {
+                opacity: 0;
+                transform: translate(var(--tx), var(--ty)) scale(0);
+            }
+        }
+
+        .footer-note {
+            margin-top: 50px;
+            font-size: 16px;
+            color: var(--chocolate);
+            opacity: 0.7;
+            font-style: italic;
+            animation: fade-in 1s ease-out 1.5s both;
+        }
+
+        @media (max-width: 600px) {
+            .container {
+                padding: 40px 25px;
+            }
+            
+            h1 {
+                font-size: 36px;
+            }
+            
+            .subtitle {
+                font-size: 18px;
+            }
+            
+            .question {
+                font-size: 22px;
+            }
+            
+            button {
+                font-size: 20px;
+                padding: 15px 35px;
+            }
+            
+            .buttons-container {
+                gap: 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="heart-container" id="heartContainer"></div>
+    <div class="glow-overlay"></div>
+    
+    <div class="container">
+        <div class="heart-icon">💕</div>
+        <h1>A Special Invitation</h1>
+        <p class="subtitle">This Valentine's Day, let's create our first magical memory together...</p>
+        
+        <p class="question">Would you like to go on a virtual movie date night with me?</p>
+        
+        <div class="buttons-container">
+            <button id="yesBtn" onclick="handleYes()">Yes! 💖</button>
+            <button id="noBtn" onmouseover="runAway(event)" onclick="runAway(event)">No</button>
+        </div>
+        
+        <p class="footer-note">Made with all my love for our first Valentine's Day together 🌹</p>
+    </div>
+
+    <script>
+        // Create floating hearts
+        function createFloatingHeart() {
+            const heart = document.createElement('div');
+            heart.className = 'floating-heart';
+            heart.textContent = ['💕', '💖', '💗', '💝'][Math.floor(Math.random() * 4)];
+            heart.style.left = Math.random() * 100 + '%';
+            heart.style.animationDelay = Math.random() * 8 + 's';
+            heart.style.fontSize = (Math.random() * 20 + 15) + 'px';
+            document.getElementById('heartContainer').appendChild(heart);
+            
+            setTimeout(() => heart.remove(), 8000);
+        }
+
+        setInterval(createFloatingHeart, 800);
+
+        // Make "No" button run away
+        const noBtn = document.getElementById('noBtn');
+        let runAwayCount = 0;
+
+        function runAway(event) {
+            event.preventDefault();
+            runAwayCount++;
+            
+            const container = document.querySelector('.buttons-container');
+            const containerRect = container.getBoundingClientRect();
+            
+            // Random position within the container bounds
+            const maxX = containerRect.width - noBtn.offsetWidth - 40;
+            const maxY = containerRect.height - noBtn.offsetHeight;
+            
+            const randomX = Math.random() * maxX - maxX / 2;
+            const randomY = Math.random() * maxY - maxY / 2;
+            
+            noBtn.style.left = randomX + 'px';
+            noBtn.style.top = randomY + 'px';
+            
+            // Make the button smaller as it runs away
+            const scale = Math.max(0.6, 1 - (runAwayCount * 0.05));
+            noBtn.style.transform = `scale(${scale})`;
+            
+            // Change text after a few attempts
+            if (runAwayCount === 3) {
+                noBtn.textContent = 'Really? 🥺';
+            } else if (runAwayCount === 5) {
+                noBtn.textContent = 'Please? 💔';
+            } else if (runAwayCount === 7) {
+                noBtn.textContent = 'Come on! 😢';
+            }
+            
+            // Create sparkles
+            createSparkles(event.clientX, event.clientY);
+        }
+
+        function createSparkles(x, y) {
+            for (let i = 0; i < 6; i++) {
+                const sparkle = document.createElement('div');
+                sparkle.className = 'sparkle';
+                sparkle.style.left = x + 'px';
+                sparkle.style.top = y + 'px';
+                
+                const tx = (Math.random() - 0.5) * 100;
+                const ty = (Math.random() - 0.5) * 100;
+                sparkle.style.setProperty('--tx', tx + 'px');
+                sparkle.style.setProperty('--ty', ty + 'px');
+                
+                document.body.appendChild(sparkle);
+                setTimeout(() => sparkle.remove(), 1000);
+            }
+        }
+
+        function handleYes() {
+            // Create celebration effect
+            const container = document.querySelector('.container');
+            container.style.transform = 'scale(1.05)';
+            setTimeout(() => {
+                container.style.transform = 'scale(1)';
+            }, 200);
+            
+            // Add lots of hearts
+            for (let i = 0; i < 20; i++) {
+                setTimeout(createFloatingHeart, i * 100);
+            }
+            
+            // Proceed to next page after brief celebration
+            setTimeout(() => {
+                window.location.href = 'genre-selection.html';
+            }, 1500);
+        }
+
+        // Initialize some hearts on load
+        for (let i = 0; i < 10; i++) {
+            setTimeout(createFloatingHeart, i * 300);
+        }
+    </script>
+</body>
+</html>
